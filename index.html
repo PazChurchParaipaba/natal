@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pagamentos Pendentes — Natal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="page-header">
+      <div class="header-title">
+        <h1>Pagamentos Pendentes — Natal</h1>
+        <p class="subtitle">Controle de pagamentos a realizar e valores pendentes</p>
+      </div>
+      <div class="header-meta">
+        <span id="current-date"></span>
+      </div>
+    </header>
+
+    <!-- Cards de Resumo -->
+    <section class="summary-grid" aria-label="Resumo financeiro">
+      <div class="summary-card">
+        <span class="card-label">Valor Total</span>
+        <strong class="card-value" id="kpi-total">R$ 0,00</strong>
+      </div>
+      <div class="summary-card card-paid">
+        <span class="card-label">Já Pago</span>
+        <strong class="card-value" id="kpi-paid">R$ 0,00</strong>
+      </div>
+      <div class="summary-card card-pending">
+        <span class="card-label">Falta Pagar</span>
+        <strong class="card-value" id="kpi-pending">R$ 0,00</strong>
+      </div>
+      <div class="summary-card">
+        <span class="card-label">Pendências</span>
+        <strong class="card-value" id="kpi-count">0</strong>
+      </div>
+    </section>
+
+    <!-- Barra de Ferramentas -->
+    <section class="toolbar no-print">
+      <div class="toolbar-left">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Buscar por local, beneficiário ou observação..."
+          aria-label="Buscar"
+        />
+        <select id="status-filter" aria-label="Filtrar por status">
+          <option value="all">Todos os status</option>
+          <option value="pendente">Pendente</option>
+          <option value="parcial">Parcial</option>
+          <option value="definir">A definir</option>
+          <option value="pago">Pago</option>
+        </select>
+      </div>
+      <div class="toolbar-right">
+        <button type="button" id="btn-add-item" class="btn btn-secondary">+ Novo Pagamento</button>
+        <button type="button" id="btn-reset" class="btn btn-ghost" title="Restaurar dados originais">Restaurar</button>
+        <button type="button" id="btn-pdf" class="btn btn-primary">Salvar em PDF</button>
+      </div>
+    </section>
+
+    <!-- Planilha -->
+    <main class="table-wrapper">
+      <table class="spreadsheet" id="spreadsheet-table">
+        <thead>
+          <tr>
+            <th>Local / Categoria</th>
+            <th>Beneficiário / Descrição</th>
+            <th class="col-num">Valor Total</th>
+            <th class="col-num">Já Pago</th>
+            <th class="col-num">Falta Pagar</th>
+            <th class="col-status">Status</th>
+            <th class="col-actions no-print">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <!-- Renderizado via JS -->
+        </tbody>
+        <tfoot>
+          <tr class="grand-total-row">
+            <td colspan="2">TOTAL GERAL</td>
+            <td class="col-num" id="foot-total">R$ 0,00</td>
+            <td class="col-num" id="foot-paid">R$ 0,00</td>
+            <td class="col-num" id="foot-pending">R$ 0,00</td>
+            <td colspan="2"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </main>
+
+    <footer class="page-footer">
+      <p>Dica: clique em qualquer campo de <strong>Valor Total</strong> ou <strong>Já Pago</strong> para preencher ou atualizar diretamente na planilha. As alterações ficam salvas automaticamente no navegador.</p>
+    </footer>
+  </div>
+
+  <!-- Modal para adicionar novo pagamento -->
+  <div class="modal-backdrop hidden no-print" id="item-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h2 id="modal-title">Adicionar Pagamento</h2>
+      <form id="item-form">
+        <div class="form-grid">
+          <label>
+            Local / Categoria
+            <input type="text" id="f-category" required placeholder="Ex: Paraipaba, Paracuru, Geral" />
+          </label>
+          <label>
+            Beneficiário / Descrição
+            <input type="text" id="f-name" required placeholder="Ex: Funcionários, Fornecedor..." />
+          </label>
+          <label class="full-width">
+            Observação (opcional)
+            <input type="text" id="f-note" placeholder="Ex: Detalhes do pagamento..." />
+          </label>
+          <label>
+            Valor Total (R$)
+            <input type="number" id="f-total" min="0" step="0.01" required placeholder="0,00" />
+          </label>
+          <label>
+            Já Pago (R$)
+            <input type="number" id="f-paid" min="0" step="0.01" value="0" placeholder="0,00" />
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel-modal" class="btn btn-ghost">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Adicionar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
